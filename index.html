@@ -80,42 +80,18 @@
         /* CUSTOM CURSOR (LG+) */
         @media (min-width: 1024px) {
             body { cursor: none; }
-            a, button, .hub-card { cursor: none; }
+            a, button { cursor: none; }
             #custom-cursor-dot { position: fixed; width: 6px; height: 6px; background-color: #d4af37; border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: width 0.2s, height 0.2s; }
             #custom-cursor-circle { position: fixed; width: 34px; height: 34px; border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: transform 0.08s ease-out, width 0.2s, height 0.2s, background-color 0.2s; }
             body.cursor-hover #custom-cursor-circle { width: 48px; height: 48px; background-color: rgba(212, 175, 55, 0.04); border-color: rgba(212, 175, 55, 0.5); }
         }
-
-        /* CARD STYLE & HOVER GLOW */
-        .hub-card {
-            position: relative;
-            background: rgba(18, 18, 20, 0.3);
-            border: 1px solid rgba(39, 39, 42, 0.4);
-            overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-        .hub-card::before {
-            content: ''; position: absolute; inset: 0;
-            background: radial-gradient(circle 200px at var(--x, 50%) var(--y, 50%), rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0) 70%);
-            opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
-        }
-        .hub-card:hover {
-            background-color: rgba(24, 24, 27, 0.4);
-            border-color: rgba(212, 175, 55, 0.3);
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.7);
-        }
-        .hub-card:hover::before { opacity: 1; }
     </style>
 </head>
 <body class="bg-zinc-950 text-zinc-400 antialiased flex flex-col min-h-screen">
 
     <div id="preloader">
         <div class="relative w-full h-16 flex justify-center items-center text-center overflow-hidden">
-            <span class="preloader-word active font-serif text-2xl md:text-3xl text-zinc-500 font-light italic">Bollenhut-Marie</span>
-            <span class="preloader-word font-serif text-2xl md:text-3xl text-zinc-400 font-light italic">Kulinarik</span>
-            <span class="preloader-word font-serif text-2xl md:text-3xl text-zinc-300 font-light italic">Polarlichter</span>
-            <span class="preloader-word font-serif text-2xl md:text-3xl text-white font-medium">Fine Art</span>
+            <span class="preloader-word active font-serif text-2xl md:text-3xl text-white font-medium">Workspace</span>
         </div>
         <div class="loader-bar-container">
             <div id="loader-progress" class="loader-bar-progress"></div>
@@ -131,65 +107,11 @@
             <h1 class="text-3xl md:text-5xl font-serif text-white tracking-wide uppercase text-glow">Projekt-Portal</h1>
             <div class="w-12 h-[1px] bg-zinc-800 mx-auto"></div>
             <p class="text-zinc-500 text-xs font-light leading-relaxed">
-                Willkommen auf meiner Workspace-Plattform. Hier findest du aktuelle Web-Projekte, Musikkonzepte und interaktive Prototypen im direkten Zugriff.
+                Willkommen auf meiner Workspace-Plattform. Aktuell sind keine einzelnen Projekt-Portale eingebunden.
             </p>
         </div>
 
-        <!-- Grid auf 4 Spalten erhöht -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-7xl">
-            
-            <a href="./bollenhut-marie/" class="hub-card p-6 rounded-sm flex flex-col justify-between h-72 group">
-                <div class="space-y-4">
-                    <span class="text-red-500 font-mono text-[9px] tracking-widest uppercase block">Live & Aktiv</span>
-                    <h2 class="text-lg font-serif text-white tracking-wide group-hover:text-zinc-200">Bollenhut-Marie</h2>
-                    <p class="text-zinc-500 text-[11px] font-light leading-relaxed">Exklusive Schwarzwaldhochzeiten auf dem Weingut. Ein modulares, edles Bausteinsystem mit integriertem Audioplayer.</p>
-                </div>
-                <div class="flex items-center justify-between pt-4 border-t border-zinc-900/60 text-[10px] tracking-widest uppercase font-medium text-zinc-500 group-hover:text-white transition-colors">
-                    <span>Projekt öffnen</span>
-                    <i class="fas fa-chevron-right text-[9px] transform group-hover:translate-x-1 transition-transform"></i>
-                </div>
-            </a>
-
-            <a href="./bollenhut-marie-kulinarik/" class="hub-card p-6 rounded-sm flex flex-col justify-between h-72 group">
-                <div class="space-y-4">
-                    <span class="text-emerald-500 font-mono text-[9px] tracking-widest uppercase block">Neu</span>
-                    <h2 class="text-lg font-serif text-white tracking-wide group-hover:text-zinc-200">Bollenhut-Marie-Kulinarik</h2>
-                    <p class="text-zinc-500 text-[11px] font-light leading-relaxed">Das kulinarische Begleitkonzept für erlesene Events, Catering-Auswahl und regionale Schwarzwald-Spezialitäten.</p>
-                </div>
-                <div class="flex items-center justify-between pt-4 border-t border-zinc-900/60 text-[10px] tracking-widest uppercase font-medium text-zinc-500 group-hover:text-white transition-colors">
-                    <span>Projekt öffnen</span>
-                    <i class="fas fa-chevron-right text-[9px] transform group-hover:translate-x-1 transition-transform"></i>
-                </div>
-            </a>
-
-            <a href="./polarlichter/" class="hub-card p-6 rounded-sm flex flex-col justify-between h-72 group">
-                <div class="space-y-4">
-                    <span class="text-amber-500 font-mono text-[9px] tracking-widest uppercase block">In Vorbereitung</span>
-                    <h2 class="text-lg font-serif text-white tracking-wide group-hover:text-zinc-200">Polarlichter</h2>
-                    <p class="text-zinc-500 text-[11px] font-light leading-relaxed">Nächstes Showcase-Modul für Musik-Releases, atmosphärische Soundscapes und multimediale Konzepte.</p>
-                </div>
-                <div class="flex items-center justify-between pt-4 border-t border-zinc-900/60 text-[10px] tracking-widest uppercase font-medium text-zinc-500 group-hover:text-white transition-colors">
-                    <span>Projekt öffnen</span>
-                    <i class="fas fa-chevron-right text-[9px] transform group-hover:translate-x-1 transition-transform"></i>
-                </div>
-            </a>
-
-            <!-- NEUE KACHEL: Fine Art -->
-            <a href="./Fineart/" class="hub-card p-6 rounded-sm flex flex-col justify-between h-72 group">
-                <div class="space-y-4">
-                    <span class="text-red-600 font-mono text-[9px] tracking-widest uppercase block">Exhibition</span>
-                    <h2 class="text-lg font-serif text-white tracking-wide group-hover:text-zinc-200">Fine Art</h2>
-                    <p class="text-zinc-500 text-[11px] font-light leading-relaxed">The Journal of Fine Art Nudes. Ein anspruchsvolles, edles Editorial-Design im Zeichen von Licht und Schatten.</p>
-                </div>
-                <div class="flex items-center justify-between pt-4 border-t border-zinc-900/60 text-[10px] tracking-widest uppercase font-medium text-zinc-500 group-hover:text-white transition-colors">
-                    <span>Galerie betreten</span>
-                    <i class="fas fa-chevron-right text-[9px] transform group-hover:translate-x-1 transition-transform"></i>
-                </div>
-            </a>
-
-        </div>
-
-     </main>
+    </main>
 
     <footer class="border-t border-zinc-900/50 py-12 text-center text-[10px] uppercase tracking-widest text-zinc-600">
         <p>&copy; 2026 Workspace Dashboard. All rights reserved.</p>
@@ -225,7 +147,7 @@
                 if (currentWord < words.length) {
                     words[currentWord].classList.add('active');
                     currentWord++;
-                    setTimeout(cycleWords, 500); // Leicht beschleunigt, da es nun 4 Wörter sind
+                    setTimeout(cycleWords, 500);
                 } else {
                     setTimeout(() => {
                         if (preloader) {
@@ -241,31 +163,6 @@
             };
 
             setTimeout(cycleWords, 500);
-        });
-
-        // PAGE TRANSITION
-        document.querySelectorAll('a.hub-card').forEach(link => {
-            link.addEventListener('click', function(e) {
-                const targetUrl = this.getAttribute('href');
-                if (targetUrl && !targetUrl.startsWith('http') && !e.ctrlKey && !e.metaKey) {
-                    e.preventDefault();
-                    document.body.classList.remove('loaded');
-                    setTimeout(() => {
-                        window.location.href = targetUrl;
-                    }, 300);
-                }
-            });
-        });
-
-        // HOVER GLOW EFFECT FOR CARDS
-        window.addEventListener('mousemove', e => {
-            document.querySelectorAll('.hub-card').forEach(card => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                card.style.setProperty('--x', `${x}px`);
-                card.style.setProperty('--y', `${y}px`);
-            });
         });
 
         // CUSTOM CURSOR
@@ -284,7 +181,7 @@
                 }, { duration: 250, fill: "forwards" });
             });
 
-            document.querySelectorAll('a, .hub-card').forEach(el => {
+            document.querySelectorAll('a, button').forEach(el => {
                 el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
                 el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
             });
@@ -292,3 +189,11 @@
     </script>
 </body>
 </html>
+```[cite: 1]
+
+### Was wurde angepasst?
+* Die vier Projekt-Kacheln (`Bollenhut-Marie`, `Bollenhut-Marie-Kulinarik`, `Polarlichter` und `Fine Art`) sowie das zugehörige Grid wurden entfernt[cite: 1].
+* Die `.hub-card`-CSS-Regeln sowie die JavaScript-Logik für Karten-Hover-Glow und Übergänge auf `a.hub-card` wurden bereinigt[cite: 1].
+* Im Preloader wurden die projektspezifischen Wörter auf einen neutralen Eintrag reduziert[cite: 1].
+
+Soll der Preloader oder das komplette Portal-Layout noch weiter reduziert werden, oder möchtest du stattdessen neue Einträge hinzufügen?
